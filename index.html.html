@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Christmas letter for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;700&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#14204a; --dusk:#4b4f8f; --snow:#eef3ff; --paper:#fffdf7; --ink:#1f2a52; --berry:#b3213f; --glow:#ffc45c; }
+  * { box-sizing:border-box; margin:0; }
+  body { min-height:100vh; overflow-x:hidden; font-family:Kalam, cursive; color:var(--ink);
+         background:linear-gradient(var(--night), var(--dusk)); display:grid; place-items:center; padding:24px 16px 140px; }
+  .flake { position:fixed; top:-10px; border-radius:50%; background:var(--snow); animation:fall linear infinite; pointer-events:none; }
+  @keyframes fall { to { transform:translate(30px, 105vh); } }
+  .hill { position:fixed; bottom:-90px; width:90vw; height:190px; border-radius:50%; background:var(--snow); }
+  .hill.left { left:-20vw; } .hill.right { right:-20vw; bottom:-110px; background:#cfdaf5; }
+
+  #envelope { position:relative; z-index:2; width:min(320px,86vw); aspect-ratio:3/2; border:0; cursor:pointer;
+    background:var(--berry); border-radius:6px; box-shadow:0 0 50px #ffc45c66; font:700 1.1rem Kalam, cursive; color:var(--paper); }
+  #envelope::before { content:""; position:absolute; inset:0 0 40% 0; background:#8f1731; clip-path:polygon(0 0,100% 0,50% 100%); }
+  #envelope span { position:absolute; left:0; right:0; bottom:14px; }
+  #envelope i { position:absolute; left:50%; top:60%; width:46px; height:46px; margin:-23px; border-radius:50%; background:var(--glow); }
+  #envelope:focus-visible { outline:4px solid var(--glow); outline-offset:4px; }
+
+  #letter { z-index:2; width:min(460px,100%); background:var(--paper); padding:32px 26px; border-radius:4px;
+    border-top:10px solid var(--berry); box-shadow:0 0 60px #ffc45c55; animation:rise .8s ease-out; }
+  @keyframes rise { from { opacity:0; transform:translateY(40px); } }
+  h1 { font-size:2rem; color:var(--berry); margin-bottom:12px; }
+  #text { font-size:1.25rem; line-height:1.7; min-height:9em; white-space:pre-line; }
+  #sign { text-align:right; font-weight:700; margin-top:16px; }
+  [hidden] { display:none !important; }
+  @media (prefers-reduced-motion:reduce) { .flake { display:none; } #letter { animation:none; } }
+
+  /* Cinematic mode */
+  body { perspective:1100px; background:radial-gradient(ellipse at 50% 110%, #7b2d8e, #14204a 55%, #050818); }
+  .bar { position:fixed; left:0; right:0; height:7vh; background:#000; z-index:9; animation:bars 1.8s ease-out both; }
+  .bar.top { top:0; } .bar.bottom { bottom:0; }
+  @keyframes bars { from { height:50vh; } }
+  .aurora { position:fixed; inset:-20% -30% 35%; filter:blur(50px); opacity:.55; pointer-events:none;
+    background:linear-gradient(100deg, transparent 15%, #2ee6a8, #37b6ff, #b45cff, #ff5ca8, transparent 85%);
+    animation:drift 9s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform:translateX(18%) skewY(-10deg); } }
+  #lights { position:fixed; top:8vh; left:0; right:0; display:flex; justify-content:space-around; z-index:3; }
+  #lights b { width:12px; height:18px; border-radius:50%; background:currentColor; box-shadow:0 0 16px 4px currentColor; animation:blink 1.4s infinite alternate; }
+  @keyframes blink { to { opacity:.3; } }
+  .tree { position:fixed; bottom:11vh; width:110px; height:170px; transform-style:preserve-3d; animation:spin 9s linear infinite; z-index:1; pointer-events:none; }
+  .tree.a { left:3vw; } .tree.b { right:3vw; }
+  .tree i { position:absolute; inset:0; clip-path:polygon(50% 8%,75% 40%,62% 40%,88% 70%,70% 70%,100% 100%,0 100%,30% 70%,12% 70%,38% 40%,25% 40%);
+    background:radial-gradient(circle at 45% 40%, #ffd84d 4px, #0000 5px), radial-gradient(circle at 65% 62%, #ff4d6d 5px, #0000 6px),
+      radial-gradient(circle at 30% 85%, #4de1ff 5px, #0000 6px), radial-gradient(circle at 72% 88%, #d77bff 5px, #0000 6px), linear-gradient(#2fbf71, #0b5d46); }
+  .tree i:nth-child(2) { transform:rotateY(60deg); } .tree i:nth-child(3) { transform:rotateY(120deg); }
+  .tree::after { content:"★"; position:absolute; top:-14px; left:0; right:0; text-align:center; font-size:30px; color:#ffd84d; text-shadow:0 0 14px #ffd84d; }
+  @keyframes spin { to { transform:rotateY(360deg); } }
+  #envelope { animation:float 4s ease-in-out infinite; background:linear-gradient(135deg, #ff3d6e, #a3123f 55%, #6b1fa0); }
+  @keyframes float { 0%,100% { transform:rotateY(-18deg) rotateX(8deg); } 50% { transform:rotateY(18deg) rotateX(-6deg) translateY(-16px); } }
+  #letter { position:relative; transform-style:preserve-3d; animation:flip 1.6s cubic-bezier(.2,.8,.2,1);
+    border-image:linear-gradient(90deg,#ff3d6e,#ffd84d,#2ee6a8,#37b6ff,#b45cff) 1; border-top-width:10px; transition:transform .2s; }
+  @keyframes flip { from { opacity:0; transform:translateZ(-700px) rotateY(-180deg); } }
+  @media (max-width:600px) { .tree { scale:.65; bottom:8vh; } .tree.a { left:-4vw; } .tree.b { right:-4vw; } }
+  @media (prefers-reduced-motion:reduce) { .aurora, .tree, .bar, #envelope, #lights b { animation:none; } }
+</style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="bar top"></div><div class="bar bottom"></div>
+  <div id="lights"></div>
+  <div class="tree a"><i></i><i></i><i></i></div>
+  <div class="tree b"><i></i><i></i><i></i></div>
+  <button id="envelope"><i></i><span>Tap to open</span></button>
+  <article id="letter" hidden>
+    <h1 id="hello"></h1>
+    <p id="text"></p>
+    <p id="sign"></p>
+  </article>
+  <div class="hill right"></div>
+  <div class="hill left"></div>
+
+<script>
+  // ✏️ CHANGE YOUR WORDS HERE
+  const greeting  = "Merry Christmas, HAM";
+  const message   = "Santa can keep all the presents because somehow, life already gave me something more beautiful than anything under a Christmas tree YOU. ❤️🎄 If I had one wish this Christmas, it would be to spend every Christmas with you, creating beautiful memories and giving you a thousand reasons to smile. Merry Christmas, gorgeous. ❤️😘"
+  const signature = "With all my heart ❤ LEON ";
+
+  // Falling snow
+  for (let i = 0; i < 60; i++) {
+    const f = document.createElement("div");
+    f.className = "flake";
+    const size = 2 + Math.random() * 5;
+    f.style.cssText = `left:${Math.random()*100}vw;width:${size}px;height:${size}px;` +
+      `animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;
+    document.body.appendChild(f);
+  }
+
+  // Open the envelope, then write the letter
+  const envelope = document.getElementById("envelope");
+  envelope.onclick = () => {
+    envelope.hidden = true;
+    document.getElementById("letter").hidden = false;
+    document.getElementById("hello").textContent = greeting;
+    const chars = Array.from(message);
+    let n = 0;
+    const timer = setInterval(() => {
+      document.getElementById("text").textContent += chars[n++];
+      if (n === chars.length) {
+        clearInterval(timer);
+        document.getElementById("sign").textContent = signature;
+      }
+    }, 55);
+  };
+
+  // Colored fairy lights
+  const colors = ["#ff3d6e", "#ffd84d", "#2ee6a8", "#37b6ff", "#b45cff"];
+  for (let i = 0; i < 12; i++) {
+    const bulb = document.createElement("b");
+    bulb.style.color = colors[i % 5];
+    bulb.style.animationDelay = `${(i % 3) * 0.4}s`;
+    document.getElementById("lights").appendChild(bulb);
+  }
+
+  // The letter tilts in 3D toward your finger or mouse
+  const card = document.getElementById("letter");
+  card.addEventListener("animationend", () => card.style.animation = "none");
+  addEventListener("pointermove", e => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    card.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg)`;
+  });
+</script>
+</body>
+</html>
